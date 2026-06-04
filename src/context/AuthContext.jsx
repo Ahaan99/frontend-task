@@ -55,7 +55,11 @@ export const AuthProvider = ({ children }) => {
   const register = async (name, email, password) => {
     try {
       const data = await api.register(name, email, password);
-      showToast('Registration successful! Please log in.', 'success');
+      if (data.token) {
+        api.setToken(data.token);
+        setUser(data.user);
+      }
+      showToast('Account created successfully!', 'success');
       return data;
     } catch (error) {
       showToast(error.message || 'Registration failed', 'error');

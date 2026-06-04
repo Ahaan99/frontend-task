@@ -1,16 +1,47 @@
-# React + Vite
+# Team Task Manager — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite SPA.
 
-Currently, two official plugins are available:
+## Local Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+# copy .env.example → .env and set VITE_API_URL to your backend URL
+npm run dev
+```
 
-## React Compiler
+## Production Deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Option A — Netlify (recommended)
 
-## Expanding the ESLint configuration
+1. Push repo to GitHub
+2. Netlify: **Add new site → Import from Git**
+3. Build settings:
+   - Build command: `npm run build`
+   - Publish directory: `dist`
+4. Add environment variable:
+   - `VITE_API_URL` = `https://your-backend.onrender.com/api`
+5. The `public/_redirects` file handles SPA routing automatically
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Option B — Vercel
+
+1. Import GitHub repo in Vercel dashboard
+2. Framework preset: **Vite**
+3. Add env var: `VITE_API_URL` = your backend URL
+4. Deploy — Vercel handles SPA routing via `vercel.json` (add if needed):
+   ```json
+   { "rewrites": [{ "source": "/(.*)", "destination": "/" }] }
+   ```
+
+### Option C — Render Static Site
+
+1. New → Static Site → connect repo
+2. Build command: `npm run build`
+3. Publish directory: `dist`
+4. Add env var: `VITE_API_URL`
+
+## Environment Variables
+
+| Variable       | Required | Description                    |
+|----------------|----------|--------------------------------|
+| `VITE_API_URL` | Yes      | Backend API base URL           |

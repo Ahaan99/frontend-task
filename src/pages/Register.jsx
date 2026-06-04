@@ -35,7 +35,7 @@ const Register = () => {
     try {
       setSubmitting(true);
       await register(name, email, password);
-      navigate('/login');
+      navigate('/');
     } catch (err) {
       setError(err.message || 'Registration failed. Try a different email.');
     } finally {

@@ -86,6 +86,14 @@ const api = {
     return handleResponse(res);
   },
 
+  deleteProject: async (projectId) => {
+    const res = await fetch(`${API_BASE}/projects/${projectId}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    return handleResponse(res);
+  },
+
   addProjectMember: async (projectId, email, role = 'MEMBER') => {
     const res = await fetch(`${API_BASE}/projects/${projectId}/members`, {
       method: 'POST',
@@ -141,7 +149,7 @@ const api = {
 
   // User search
   searchUsers: async (q = '') => {
-    const res = await fetch(`${API_BASE}/users/search?q=${q}`, {
+    const res = await fetch(`${API_BASE}/users/search?q=${encodeURIComponent(q)}`, {
       headers: getHeaders()
     });
     return handleResponse(res);
